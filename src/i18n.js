@@ -1,0 +1,315 @@
+/* ===== Interface texts: English (default) and Russian ===== */
+const I18N = { en: {}, ru: {} };
+function L(key, en, ru) { I18N.en[key] = en; I18N.ru[key] = ru; }
+
+/* ---- shell ---- */
+L('app.title', 'The Memory Hierarchy', 'Иерархия памяти');
+L('app.subtitle', 'Interactive models · Computer Organization Principles', 'Интерактивные модели · Принципы организации ЭВМ');
+L('nav.home', 'Home', 'Главная');
+L('nav.hierarchy', 'Memory Hierarchy', 'Иерархия памяти');
+L('nav.cell', 'DRAM & SRAM Cells', 'Ячейки DRAM и SRAM');
+L('nav.org', 'DRAM Organization', 'Устройство DRAM');
+L('nav.ddr', 'DDR Technology', 'Технология DDR');
+L('ui.speed', 'Speed', 'Скорость');
+L('ui.fullscreen', 'Full screen (F)', 'Полный экран (F)');
+L('ui.footer', 'Keys: <kbd>1</kbd>–<kbd>4</kbd> models · <kbd>0</kbd> home · <kbd>→</kbd> next step · <kbd>Space</kbd> pause · <kbd>L</kbd> language · <kbd>F</kbd> full screen',
+  'Клавиши: <kbd>1</kbd>–<kbd>4</kbd> модели · <kbd>0</kbd> главная · <kbd>→</kbd> следующий шаг · <kbd>Пробел</kbd> пауза · <kbd>L</kbd> язык · <kbd>F</kbd> полный экран');
+L('ui.stepmode', 'Step-by-step', 'По шагам');
+L('ui.next', 'Next', 'Далее');
+L('ui.pause', 'Pause', 'Пауза');
+L('ui.resume', 'Resume', 'Продолжить');
+L('ui.play', 'Play', 'Пуск');
+L('ui.reset', 'Reset', 'Сброс');
+L('ui.quiz', 'Quiz', 'Тест');
+L('ui.slidefig', 'Slide figure', 'Рисунок со слайда');
+L('quiz.progress', 'Answered {a} of {n}. Pick an answer to see the explanation.', 'Отвечено {a} из {n}. Выберите ответ, чтобы увидеть пояснение.');
+L('quiz.reset', 'Start again', 'Пройти заново');
+L('quiz.right', 'Correct!', 'Верно!');
+L('quiz.wrong', 'Not quite.', 'Не совсем.');
+L('u.s', 's', 'с'); L('u.ns', 'ns', 'нс'); L('u.us', 'µs', 'мкс'); L('u.ms', 'ms', 'мс'); L('u.mhz', 'MHz', 'МГц'); L('u.gbs', 'GB/s', 'ГБ/с'); L('u.v', 'V', 'В');
+
+/* ---- home ---- */
+L('home.title', 'The Memory Hierarchy — interactive models', 'Иерархия памяти — интерактивные модели');
+L('home.lead', 'Four animated models based on the figures of the lecture: how memory levels trade speed for capacity, how a DRAM bit is stored and refreshed, how DRAM chips are organized, and how DDR doubles the data rate.',
+  'Четыре анимированные модели на основе рисунков лекции: как уровни памяти обменивают скорость на ёмкость, как хранится и регенерируется бит DRAM, как устроены микросхемы DRAM и как DDR удваивает скорость передачи.');
+L('home.hierarchy', 'Pyramid of memory levels. Follow a CPU request down the hierarchy, compare access times and see why cache works.', 'Пирамида уровней памяти. Проследите запрос процессора вниз по иерархии, сравните времена доступа и поймите, почему работает кэш.');
+L('home.cell', 'The 1T1C DRAM cell: write, destructive read, sense amplifier, leakage and refresh. SRAM flip-flop for comparison.', 'Ячейка DRAM 1T1C: запись, разрушающее чтение, усилитель считывания, утечка заряда и регенерация. Для сравнения — триггер SRAM.');
+L('home.org', 'Zoom from a memory module to a single bit: DIMM → rank → chip → bank → cell. Animated ACTIVATE / READ / PRECHARGE.', 'Приближение от модуля памяти до одного бита: DIMM → ранг → микросхема → банк → ячейка. Анимация ACTIVATE / READ / PRECHARGE.');
+L('home.ddr', 'Data on both clock edges, prefetch 2n → 16n, and a comparison of the DDR1–DDR5 generations.', 'Данные по обоим фронтам такта, предвыборка 2n → 16n и сравнение поколений DDR1–DDR5.');
+L('home.open', 'Open model', 'Открыть модель');
+L('home.howto', 'How to use', 'Как пользоваться');
+L('home.howtoText', `<ul><li><b>In the lecture:</b> switch on <i>Step-by-step</i> and press <kbd>→</kbd> to advance each animation while you explain it. Use <kbd>F</kbd> for full screen and the <i>Speed</i> selector to slow down.</li>
+<li><b>Self-study:</b> students explore each model and finish with the <i>Quiz</i> tab.</li>
+<li><b>🖼 Slide figure</b> opens the original figure from the presentation the model is based on.</li>
+<li>Small <span class="fix">fix</span> marks show where values were corrected compared with the slides (hover for details).</li></ul>`,
+  `<ul><li><b>На лекции:</b> включите <i>По шагам</i> и нажимайте <kbd>→</kbd>, чтобы продвигать анимацию по мере объяснения. <kbd>F</kbd> — полный экран, переключатель <i>Скорость</i> замедляет анимацию.</li>
+<li><b>Самостоятельно:</b> студенты исследуют каждую модель и проходят вкладку <i>Тест</i>.</li>
+<li><b>🖼 Рисунок со слайда</b> открывает исходный рисунок из презентации, на котором основана модель.</li>
+<li>Метки <span class="fix">fix</span> показывают значения, исправленные по сравнению со слайдами (наведите курсор для пояснения).</li></ul>`);
+
+/* ---- model 1: hierarchy ---- */
+L('h.tag', 'Model 1', 'Модель 1');
+L('h.tab.pyr', 'Pyramid & access', 'Пирамида и доступ');
+L('h.tab.loc', 'Cache & program behaviour', 'Кэш и поведение программы');
+L('h.figcap', 'Memory Hierarchy Design (slide 4)', 'Memory Hierarchy Design (слайд 4)');
+L('h.clickhint', 'Click a level to see its properties.', 'Щёлкните по уровню, чтобы увидеть его характеристики.');
+L('h.costArrow', 'Increase in cost per bit', 'Рост стоимости бита');
+L('h.capArrow', 'Increase in capacity & access time', 'Рост ёмкости и времени доступа');
+L('h.level', 'Level', 'Уровень');
+L('h.lv.reg', 'CPU Registers', 'Регистры CPU'); L('h.sub.reg', '', '');
+L('h.lv.cache', 'Cache Memory', 'Кэш-память'); L('h.sub.cache', '(SRAMs)', '(SRAM)');
+L('h.lv.ram', 'Main Memory', 'Оперативная память'); L('h.sub.ram', '(DRAMs)', '(DRAM)');
+L('h.lv.disk', 'Magnetic Disk', 'Магнитный диск'); L('h.sub.disk', '(Disk Storage)', '(дисковая память)');
+L('h.lv.optical', 'Optical Disk', 'Оптический диск'); L('h.sub.optical', '', '');
+L('h.lv.tape', 'Magnetic Tape', 'Магнитная лента'); L('h.sub.tape', '', '');
+L('h.desc.reg', 'Small, high-speed memory units inside the CPU. They hold the most frequently used data and instructions. Fastest access, smallest capacity: typically 16–64 bits each.', 'Небольшие сверхбыстрые ячейки внутри процессора. Хранят наиболее часто используемые данные и команды. Самый быстрый доступ и самая малая ёмкость: обычно 16–64 бита каждый.');
+L('h.desc.cache', 'Small, fast memory close to the CPU. Keeps recently used data and instructions copied from main memory, so the CPU rarely has to wait for slow DRAM.', 'Небольшая быстрая память рядом с процессором. Хранит недавно использованные данные и команды, скопированные из ОЗУ, чтобы процессору реже приходилось ждать медленную DRAM.');
+L('h.desc.ram', 'Main memory (RAM) holds the data and instructions currently in use. Larger than cache but slower. Built from DRAM; it is volatile.', 'Оперативная память (RAM) хранит данные и команды, используемые сейчас. Больше кэша, но медленнее. Строится на DRAM; энергозависима.');
+L('h.desc.disk', 'Secondary storage (HDD, SSD): non-volatile, much larger and cheaper than RAM, but much slower. Stores data not currently used by the CPU; reached via an I/O module.', 'Вторичная память (HDD, SSD): энергонезависима, намного больше и дешевле ОЗУ, но гораздо медленнее. Хранит данные, которые процессор сейчас не использует; доступна через модуль ввода-вывода.');
+L('h.desc.optical', 'CD/DVD/Blu-ray: data is read by a laser. Cheap, removable, used for distribution and archiving.', 'CD/DVD/Blu-ray: данные считываются лазером. Дёшево, съёмно, применяется для распространения и архивирования.');
+L('h.desc.tape', 'A magnetic recording strip. Sequential access makes it very slow to reach a given place, but it is the cheapest per bit — used for backups.', 'Магнитная лента. Последовательный доступ делает поиск нужного места очень медленным, зато это самый дешёвый носитель на бит — используется для резервных копий.');
+L('h.k.time', 'Access time', 'Время доступа');
+L('h.k.cap', 'Typical capacity', 'Типичная ёмкость');
+L('h.k.impl', 'Implementation', 'Реализация');
+L('h.k.managed', 'Managed by', 'Кто управляет');
+L('h.k.backing', 'Backing mechanism', 'Откуда данные');
+L('h.t.reg', '0.25 – 0.5 ns', '0,25 – 0,5 нс'); L('h.t.cache', '0.5 – 25 ns', '0,5 – 25 нс'); L('h.t.ram', '80 – 250 ns', '80 – 250 нс');
+L('h.t.disk', '~1 000 000 ns (≈ 1 ms)', '~1 000 000 нс (≈ 1 мс)'); L('h.t.optical', '~100 ms', '~100 мс'); L('h.t.tape', 'seconds – minutes', 'секунды – минуты');
+L('h.cap.reg', 'tens – hundreds of bytes', 'десятки – сотни байт'); L('h.cap.cache', 'KB – tens of MB', 'КБ – десятки МБ'); L('h.cap.ram', 'GB', 'ГБ');
+L('h.cap.disk', 'hundreds of GB – TB', 'сотни ГБ – ТБ'); L('h.cap.optical', '0.7 – 100 GB per disc', '0,7 – 100 ГБ на диск'); L('h.cap.tape', 'TB per cartridge', 'ТБ на картридж');
+L('h.impl.reg', 'Multi-ports', 'Многопортовые'); L('h.impl.cache', 'On-chip / SRAM', 'На кристалле / SRAM'); L('h.impl.ram', 'DRAM (capacitor memory)', 'DRAM (на конденсаторах)');
+L('h.impl.disk', 'Magnetic (HDD) / Flash (SSD)', 'Магнитная (HDD) / Flash (SSD)'); L('h.impl.optical', 'Optical (laser)', 'Оптическая (лазер)'); L('h.impl.tape', 'Magnetic', 'Магнитная');
+L('h.man.reg', 'Compiler', 'Компилятор'); L('h.man.cache', 'Hardware', 'Аппаратура'); L('h.man.ram', 'Operating system', 'Операционная система');
+L('h.man.disk', 'Operating system', 'Операционная система'); L('h.man.optical', 'Operating system', 'Операционная система'); L('h.man.tape', 'Operating system / backup software', 'ОС / ПО резервного копирования');
+L('h.back.reg', 'From cache', 'Из кэша'); L('h.back.cache', 'From main memory', 'Из оперативной памяти'); L('h.back.ram', 'From secondary memory', 'Из вторичной памяти');
+L('h.back.disk', 'From another secondary memory', 'Из другой вторичной памяти'); L('h.back.optical', '—', '—'); L('h.back.tape', '—', '—');
+L('h.simTitle', 'Where is the data? — access simulator', 'Где данные? — симулятор доступа');
+L('h.simLead', 'Choose where the requested data is located, then press Run. The CPU searches level by level; every miss adds time.', 'Выберите, где находятся данные, и нажмите «Запуск». Процессор ищет уровень за уровнем; каждый промах добавляет время.');
+L('h.random', 'Random', 'Случайно');
+L('h.run', 'Run request', 'Запуск запроса');
+L('h.realTime', 'total access time', 'суммарное время доступа');
+L('h.simIdle', 'Ready. Pick the level that holds the data and press <b>Run request</b>.', 'Готово. Выберите уровень с данными и нажмите <b>Запуск запроса</b>.');
+L('h.s.stepReq', 'Request', 'Запрос'); L('h.s.stepCheck', 'Lookup', 'Поиск'); L('h.s.stepMiss', 'Miss', 'Промах');
+L('h.s.stepHit', 'Hit', 'Попадание'); L('h.s.stepCopy', 'Copy up', 'Копирование вверх'); L('h.s.stepDone', 'Done', 'Готово');
+L('h.s.start', 'The CPU needs a piece of data and starts at the fastest level.', 'Процессору нужны данные; поиск начинается с самого быстрого уровня.');
+L('h.s.check', 'Looking in <b>{lv}</b> (access time {tm})…', 'Ищем в <b>{lv}</b> (время доступа {tm})…');
+L('h.s.miss', 'Not in <b>{lv}</b> → miss. Go one level down: larger but slower.', 'В <b>{lv}</b> данных нет → промах. Спускаемся на уровень ниже: больше, но медленнее.');
+L('h.s.hit', 'Found in <b>{lv}</b> → hit!', 'Найдено в <b>{lv}</b> → попадание!');
+L('h.s.copy', 'A copy is placed in <b>{lv}</b>, so the next access will be faster.', 'Копия помещается в <b>{lv}</b>, чтобы следующее обращение было быстрее.');
+L('h.s.done', 'Data from <b>{lv}</b> delivered. Total ≈ <b>{real}</b>.', 'Данные из <b>{lv}</b> доставлены. Всего ≈ <b>{real}</b>.');
+L('h.locLead', 'The memory hierarchy depends on the behaviour of the program. A small cache (4 lines) sits in front of main memory. Choose an access pattern and watch hits (green) and misses (red). The cache keeps recently used items (LRU replacement).',
+  'Иерархия памяти зависит от поведения программы. Маленький кэш (4 строки) стоит перед оперативной памятью. Выберите шаблон обращений и наблюдайте попадания (зелёные) и промахи (красные). Кэш хранит недавно использованные элементы (замещение LRU).');
+L('h.pat.loop4', 'Loop over 4 items', 'Цикл по 4 элементам');
+L('h.pat.loop6', 'Loop over 6 items', 'Цикл по 6 элементам');
+L('h.pat.scan', 'Scan without reuse', 'Проход без повторов');
+L('h.pat.rand', 'Random', 'Случайно');
+L('h.locRun', 'Run all', 'Выполнить всё');
+L('h.locOne', 'access', 'обращение');
+L('h.locIdle', 'Choose a pattern and press <b>Run all</b> or <b>+1 access</b>.', 'Выберите шаблон и нажмите <b>Выполнить всё</b> или <b>+1 обращение</b>.');
+L('h.locEnd', 'Finished. Hit rate: <b>{hr}</b>. Repeated use of a small set of data (temporal locality) makes the cache effective.', 'Готово. Доля попаданий: <b>{hr}</b>. Повторное использование небольшого набора данных (временна́я локальность) делает кэш эффективным.');
+L('h.amatNote', 'Average access time = cache time + miss rate × main-memory time. Model: cache 5 ns, main memory 100 ns.', 'Среднее время доступа = время кэша + доля промахов × время ОЗУ. В модели: кэш 5 нс, ОЗУ 100 нс.');
+L('h.cacheLbl', 'Cache — 4 lines, {ns} ns', 'Кэш — 4 строки, {ns} нс');
+L('h.ramLbl', 'Main memory — {rns} ns', 'Оперативная память — {rns} нс');
+L('h.st.acc', 'accesses', 'обращений'); L('h.st.hits', 'hits', 'попаданий'); L('h.st.miss', 'misses', 'промахов');
+L('h.st.hr', 'hit rate', 'доля попаданий'); L('h.st.amat', 'avg. access time', 'среднее время'); L('h.st.nocache', 'without cache', 'без кэша');
+L('h.loc.stepReq', 'Request', 'Запрос'); L('h.loc.stepHit', 'Cache hit', 'Попадание в кэш'); L('h.loc.stepMiss', 'Cache miss', 'Промах кэша'); L('h.loc.stepFill', 'Fill cache', 'Заполнение кэша');
+L('h.loc.req', 'CPU requests <b>{a}</b> — check the cache first.', 'Процессор запрашивает <b>{a}</b> — сначала проверяем кэш.');
+L('h.loc.hit', '<b>{a}</b> is in the cache → hit, {ns} ns.', '<b>{a}</b> есть в кэше → попадание, {ns} нс.');
+L('h.loc.miss', '<b>{a}</b> is not in the cache → miss. Fetch it from main memory ({ns} ns in total).', '<b>{a}</b> нет в кэше → промах. Берём из оперативной памяти (всего {ns} нс).');
+L('h.loc.fill', '<b>{a}</b> is copied into a free cache line.', '<b>{a}</b> копируется в свободную строку кэша.');
+L('h.loc.evict', 'Cache is full: the least recently used item <b>{old}</b> is replaced by <b>{a}</b>.', 'Кэш заполнен: давно не использованный элемент <b>{old}</b> заменяется на <b>{a}</b>.');
+
+/* ---- model 2: cells ---- */
+L('c.tag', 'Model 2', 'Модель 2');
+L('c.tab.dram', 'DRAM cell (1T1C)', 'Ячейка DRAM (1T1C)');
+L('c.tab.sram', 'SRAM vs DRAM', 'SRAM и DRAM');
+L('c.figcap', 'DRAM cell: \'1\' and \'0\' stored (slide 20)', 'Ячейка DRAM: хранение \'1\' и \'0\' (слайд 20)');
+L('c.lg.one', 'logic 1 (Vdd)', 'логическая 1 (Vdd)'); L('c.lg.half', '½Vdd (precharged)', '½Vdd (предзаряд)'); L('c.lg.zero', 'logic 0', 'логический 0'); L('c.lg.wl', 'wordline HIGH', 'wordline HIGH');
+L('c.write1', 'Write 1', 'Записать 1'); L('c.write0', 'Write 0', 'Записать 0'); L('c.read', 'Read', 'Прочитать'); L('c.refresh', 'Refresh', 'Регенерация');
+L('c.autoref', 'Automatic refresh every 64 ms', 'Автоматическая регенерация каждые 64 мс');
+L('c.leak', 'Leakage:', 'Утечка:'); L('c.leak.slow', 'slow', 'медленная'); L('c.leak.normal', 'normal', 'обычная'); L('c.leak.fast', 'fast (hot chip)', 'быстрая (горячий чип)');
+L('c.sinceRef', 'Since last refresh', 'После последней регенерации');
+L('c.retention', 'Retention (charge falls to ½)', 'Время хранения (заряд падает до ½)');
+L('c.timescale', 'time is slowed down: 1 s on screen = 10 ms', 'время замедлено: 1 с на экране = 10 мс');
+L('c.st.written', 'bit written', 'записанный бит'); L('c.st.charge', 'capacitor charge', 'заряд конденсатора'); L('c.st.now', 'bit read now', 'бит при чтении'); L('c.st.sim', 'simulated time', 'модельное время');
+L('c.transistor', 'access transistor', 'транзистор доступа');
+L('c.capacitor', 'storage capacitor', 'запоминающий конденсатор');
+L('c.gauge', 'charge', 'заряд');
+L('c.driver', 'Write driver', 'Драйвер записи');
+L('c.sa', 'Sense amplifier', 'Усилитель считывания');
+L('c.lostBadge', '⚠ DATA LOST', '⚠ ДАННЫЕ ПОТЕРЯНЫ');
+L('c.on', 'ON (conducts)', 'ОТКРЫТ'); L('c.off', 'OFF', 'ЗАКРЫТ');
+L('c.bitStored', 'bit stored', 'бит хранится');
+L('c.dataOut', 'Data out', 'Выход');
+L('c.idle', 'The cell stores \'1\' as charge on the capacitor. Watch the charge leak away; refresh restores it. Try <b>Read</b>, <b>Write</b> or switch off automatic refresh.', 'Ячейка хранит \'1\' как заряд конденсатора. Наблюдайте, как заряд утекает, а регенерация его восстанавливает. Попробуйте <b>Прочитать</b>, <b>Записать</b> или выключите автоматическую регенерацию.');
+L('c.autoOn', 'Automatic refresh is on: every 64 ms each cell is read and written back.', 'Автоматическая регенерация включена: каждые 64 мс ячейка считывается и записывается обратно.');
+L('c.autoOff', 'Refresh is OFF. The capacitor keeps leaking… watch what happens when the charge drops below ½Vdd.', 'Регенерация ВЫКЛЮЧЕНА. Конденсатор продолжает терять заряд… посмотрите, что будет, когда заряд упадёт ниже ½Vdd.');
+L('c.step.drive', 'Drive bitline', 'Установка bitline'); L('c.step.wlon', 'Wordline HIGH', 'Wordline HIGH'); L('c.step.charge', 'Charge / discharge', 'Заряд / разряд');
+L('c.step.wloff', 'Wordline LOW', 'Wordline LOW'); L('c.step.pre', 'Precharge', 'Предзаряд'); L('c.step.share', 'Charge sharing', 'Разделение заряда');
+L('c.step.sense', 'Sense & amplify', 'Считывание и усиление'); L('c.step.restore', 'Restore (write back)', 'Восстановление (обратная запись)');
+L('c.w1', 'The write driver puts <b>{v}</b> on the bitline ({v} = {v}·Vdd).', 'Драйвер записи выставляет на bitline значение <b>{v}</b> ({v}·Vdd).');
+L('c.w2', 'The wordline goes HIGH: the transistor opens and connects the capacitor to the bitline.', 'Wordline переходит в HIGH: транзистор открывается и соединяет конденсатор с bitline.');
+L('c.w3a', 'Charge flows from the bitline into the capacitor → charged capacitor = logic \'1\'.', 'Заряд перетекает с bitline в конденсатор → заряженный конденсатор = логическая \'1\'.');
+L('c.w3b', 'The capacitor discharges into the bitline → empty capacitor = logic \'0\'.', 'Конденсатор разряжается в bitline → разряженный конденсатор = логический \'0\'.');
+L('c.w4', 'The wordline goes LOW: the transistor closes and the cell is isolated. The bitline returns to ½Vdd.', 'Wordline переходит в LOW: транзистор закрывается, ячейка изолирована. Bitline возвращается к ½Vdd.');
+L('c.wDone', 'Write complete: the cell now stores <b>{v}</b>.', 'Запись завершена: ячейка хранит <b>{v}</b>.');
+L('c.r1', 'Precharge: the bitline is set to exactly ½Vdd — halfway between 0 and 1.', 'Предзаряд: bitline устанавливается точно в ½Vdd — посередине между 0 и 1.');
+L('c.f1', '<b>Refresh = read + write back.</b> Precharge: the bitline is set to ½Vdd.', '<b>Регенерация = чтение + обратная запись.</b> Предзаряд: bitline устанавливается в ½Vdd.');
+L('c.r2', 'The wordline goes HIGH: the transistor connects the capacitor to the bitline.', 'Wordline переходит в HIGH: транзистор соединяет конденсатор с bitline.');
+L('c.r3', 'Charge sharing: the tiny capacitor ({pct}%) shares its charge with the long bitline. The bitline voltage changes only slightly — and the capacitor loses its value: <b>the read is destructive</b>.', 'Разделение заряда: крошечный конденсатор ({pct}%) делит заряд с длинной bitline. Напряжение bitline меняется лишь чуть-чуть — а конденсатор теряет своё значение: <b>чтение разрушающее</b>.');
+L('c.r4', 'The sense amplifier compares the bitline with Vref = ½Vdd (difference {d}%) and amplifies it to a full logic <b>{bit}</b>.', 'Усилитель считывания сравнивает bitline с Vref = ½Vdd (разница {d}%) и усиливает её до полного логического уровня <b>{bit}</b>.');
+L('c.r5', 'Restore: the amplified bitline still connected to the cell writes <b>{bit}</b> back into the capacitor.', 'Восстановление: усиленная bitline, всё ещё подключённая к ячейке, записывает <b>{bit}</b> обратно в конденсатор.');
+L('c.r6', 'The wordline goes LOW, the cell is isolated, the bitline is precharged again for the next access.', 'Wordline переходит в LOW, ячейка изолирована, bitline снова предзаряжается для следующего обращения.');
+L('c.rDone', 'Read complete: data out = <b>{bit}</b>, and the charge was restored.', 'Чтение завершено: на выходе <b>{bit}</b>, заряд восстановлен.');
+L('c.fDone', 'Refresh complete: the charge is fully restored (<b>{bit}</b>).', 'Регенерация завершена: заряд полностью восстановлен (<b>{bit}</b>).');
+L('c.fAutoDone', 'Automatic refresh (64 ms): charge restored to a full <b>{bit}</b>. This is why DRAM is called <i>dynamic</i>.', 'Автоматическая регенерация (64 мс): заряд восстановлен до полного <b>{bit}</b>. Поэтому DRAM и называется <i>динамической</i>.');
+L('c.rLost', 'The cell was written as \'1\', but too much charge leaked: the sense amplifier read <b>0</b> and wrote 0 back. <b>The data is lost.</b>', 'В ячейку записали \'1\', но утекло слишком много заряда: усилитель прочитал <b>0</b> и записал 0 обратно. <b>Данные потеряны.</b>');
+L('c.lostMsg', 'The charge has dropped below ½Vdd: the next read will return 0 instead of 1. <b>Data lost</b> — refresh came too late (or is switched off).', 'Заряд упал ниже ½Vdd: следующее чтение вернёт 0 вместо 1. <b>Данные потеряны</b> — регенерация опоздала (или выключена).');
+L('c.s.dref', 'DRAM refresh', 'Регенерация DRAM');
+L('c.s.write1', 'Write 1 to both', 'Записать 1 в обе');
+L('c.s.write0', 'Write 0 to both', 'Записать 0 в обе');
+L('c.s.sramSub', '— 6 transistors, flip-flop', '— 6 транзисторов, триггер');
+L('c.s.dramSub', '— 1 transistor + 1 capacitor', '— 1 транзистор + 1 конденсатор');
+L('c.s.inv', '2 inverters', '2 инвертора');
+L('c.s.powerOff', 'Power OFF', 'Выключить питание');
+L('c.s.powerOn', 'Power ON', 'Включить питание');
+L('c.s.idle', 'Both cells store \'1\'. SRAM holds it actively in a loop of two inverters; DRAM holds it as leaking charge and needs refresh. Try switching DRAM refresh or power off.', 'Обе ячейки хранят \'1\'. SRAM активно удерживает её в петле из двух инверторов; DRAM хранит её как утекающий заряд и нуждается в регенерации. Попробуйте выключить регенерацию DRAM или питание.');
+L('c.s.pwOff', 'Power is off: SRAM loses its state immediately and the DRAM capacitor drains. Both are <b>volatile</b>.', 'Питание выключено: SRAM сразу теряет состояние, конденсатор DRAM разряжается. Обе памяти <b>энергозависимы</b>.');
+L('c.s.pwOn', 'Power is back, but the SRAM flip-flop settles to a random value and DRAM is empty: the old data is gone.', 'Питание вернулось, но триггер SRAM встал в случайное состояние, а DRAM пуста: старые данные утеряны.');
+L('c.s.refOn', 'DRAM refresh is on.', 'Регенерация DRAM включена.');
+L('c.s.refOff', 'DRAM refresh is off — the SRAM value stays, the DRAM charge leaks away.', 'Регенерация DRAM выключена — значение SRAM сохраняется, заряд DRAM утекает.');
+L('c.s.noPower', 'Turn the power on first.', 'Сначала включите питание.');
+L('c.s.written', 'Both cells now store <b>{v}</b>.', 'Обе ячейки хранят <b>{v}</b>.');
+L('c.s.dLost', 'DRAM lost its \'1\' without refresh — SRAM still holds it, without any refresh.', 'DRAM потеряла \'1\' без регенерации — SRAM по-прежнему хранит её без всякой регенерации.');
+L('c.s.dLostPw', 'Without power the DRAM capacitor discharged.', 'Без питания конденсатор DRAM разрядился.');
+L('c.s.sOff', 'no power → no data', 'нет питания → нет данных');
+L('c.s.sGarbage', 'random value after power-up', 'случайное значение после включения');
+L('c.s.sHold', 'holds value — no refresh needed', 'держит значение — регенерация не нужна');
+L('c.s.dNoteLost', 'charge below ½ → data lost', 'заряд ниже ½ → данные потеряны');
+L('c.s.dNoteRef', 'leaks, refreshed every 64 ms', 'утекает, регенерация каждые 64 мс');
+L('c.s.dNoteLeak', 'leaking, no refresh!', 'утекает, регенерации нет!');
+L('c.s.areaTitle', 'Same chip area — how many bits fit?', 'Одна и та же площадь кристалла — сколько бит поместится?');
+L('c.s.sameArea', 'same silicon area', 'одинаковая площадь кремния');
+L('c.s.areaNote', 'Illustrative: a 6T SRAM cell is many times larger than a 1T1C DRAM cell, so DRAM is denser and cheaper per bit.', 'Иллюстрация: ячейка SRAM 6T во много раз больше ячейки DRAM 1T1C, поэтому DRAM плотнее и дешевле в пересчёте на бит.');
+L('c.s.tableTitle', 'SRAM vs DRAM (corrected table, slide 18)', 'SRAM и DRAM (исправленная таблица, слайд 18)');
+L('c.t.param', 'Parameter', 'Параметр');
+L('c.t.elem', 'Storage element', 'Элемент хранения'); L('c.t.elem.s', 'Flip-flop (cross-coupled inverters)', 'Триггер (перекрёстные инверторы)'); L('c.t.elem.d', 'Charge on a capacitor', 'Заряд конденсатора');
+L('c.t.tr', 'Per bit', 'На бит'); L('c.t.tr.s', '6 transistors', '6 транзисторов'); L('c.t.tr.d', '1 transistor + 1 capacitor', '1 транзистор + 1 конденсатор');
+L('c.t.refresh', 'Refresh', 'Регенерация'); L('c.t.refresh.s', 'Not needed', 'Не нужна'); L('c.t.refresh.d', 'Needed (every ~64 ms)', 'Нужна (каждые ~64 мс)');
+L('c.t.speed', 'Speed', 'Скорость'); L('c.t.speed.s', 'Faster (~10 ns or less)', 'Быстрее (~10 нс и меньше)'); L('c.t.speed.d', 'Slower (~60 ns)', 'Медленнее (~60 нс)');
+L('c.t.density', 'Density / bits per chip', 'Плотность / бит на кристалл'); L('c.t.density.s', 'Lower <span class="fix" title="Slides 15 and 18 say SRAM has more capacity — the opposite is true">fix</span>', 'Ниже <span class="fix" title="На слайдах 15 и 18 сказано, что у SRAM больше ёмкость — верно обратное">fix</span>'); L('c.t.density.d', 'Higher <span class="fix" title="Corrected">fix</span>', 'Выше <span class="fix" title="Исправлено">fix</span>');
+L('c.t.cost', 'Cost per bit', 'Стоимость бита'); L('c.t.cost.s', 'More expensive', 'Дороже'); L('c.t.cost.d', 'Cheaper', 'Дешевле');
+L('c.t.power', 'Power', 'Энергопотребление'); L('c.t.power.s', 'No refresh; low when idle, grows with access frequency <span class="fix" title="Slide 18 contradicts slides 13 and 16; this is the consistent statement">fix</span>', 'Без регенерации; мало в простое, растёт с частотой обращений <span class="fix" title="Слайд 18 противоречит слайдам 13 и 16; здесь согласованная формулировка">fix</span>'); L('c.t.power.d', 'Constant refresh power, even when idle', 'Постоянные затраты на регенерацию, даже в простое');
+L('c.t.use', 'Typical use', 'Применение'); L('c.t.use.s', 'Cache memory', 'Кэш-память'); L('c.t.use.d', 'Main memory', 'Оперативная память');
+L('c.t.volatile', 'Volatile?', 'Энергозависима?'); L('c.t.volatile.s', 'Yes', 'Да'); L('c.t.volatile.d', 'Yes', 'Да');
+
+/* ---- model 3: organization ---- */
+L('o.tag', 'Model 3', 'Модель 3');
+L('o.tab.zoom', 'From module to bit', 'От модуля к биту');
+L('o.tab.bank', 'Bank access (row / column)', 'Доступ к банку (строка / столбец)');
+L('o.figDimm', 'Module photo', 'Фото модуля');
+L('o.capDimm', 'DRAM module, both sides (slide 22)', 'Модуль DRAM, обе стороны (слайд 22)');
+L('o.figBank', 'Bank figure', 'Рисунок банка');
+L('o.capBank', 'A single x4 bank (slide 23)', 'Один банк x4 (слайд 23)');
+L('o.lv.dimm', 'Module (DIMM)', 'Модуль (DIMM)'); L('o.lv.rank', 'Rank', 'Ранг'); L('o.lv.chip', 'Chip', 'Микросхема'); L('o.lv.bank', 'Bank', 'Банк'); L('o.lv.cell', 'Cell', 'Ячейка');
+L('o.zoomIn', 'Zoom in', 'Приблизить'); L('o.zoomOut', 'Zoom out', 'Отдалить');
+L('o.info.dimm', 'A memory module (DIMM, or SO-DIMM in laptops) carries several DRAM chips on one board. The label tells its organization — hover the parts of the label below the photo. Click a chip to zoom in.',
+  'Модуль памяти (DIMM, в ноутбуках — SO-DIMM) несёт на одной плате несколько микросхем DRAM. Наклейка описывает его организацию — наведите курсор на части надписи под фото. Щёлкните по микросхеме, чтобы приблизить.');
+L('o.info.rank', 'The <b>rank</b> is the highest level of organization on a module: a set of DRAM chips that are accessed <b>together</b> to fill the 64-bit data bus. With x8 chips one rank needs 64 / 8 = 8 chips. A chip-select signal (CS) chooses which rank answers. <span class="fix" title="Slide 22 says the chips of a rank are separately addressable; in fact they share the address and are accessed simultaneously">fix</span>',
+  '<b>Ранг</b> — высший уровень организации модуля: набор микросхем DRAM, к которым обращаются <b>одновременно</b>, чтобы заполнить 64-битную шину данных. Для микросхем x8 рангу нужно 64 / 8 = 8 микросхем. Сигнал выбора (CS) определяет, какой ранг отвечает. <span class="fix" title="На слайде 22 сказано, что микросхемы ранга адресуются по отдельности; на самом деле у них общий адрес и обращение к ним одновременное">fix</span>');
+L('o.info.chip', 'Each chip is divided into <b>banks</b> (here 8). Banks work independently: one bank can read while another activates a row, writes or refreshes — this overlap hides latency. Click a bank to zoom in.',
+  'Каждая микросхема разделена на <b>банки</b> (здесь 8). Банки работают независимо: один читает, пока другой открывает строку, пишет или регенерируется, — это перекрытие скрывает задержки. Щёлкните по банку, чтобы приблизить.');
+L('o.info.bank', 'A bank contains as many memory arrays as the chip\'s output width (x8 → 8 arrays, x4 → 4). Each array is a grid of rows and columns. The <b>row decoder</b> selects a row, the <b>sense amplifiers</b> hold the whole row, the <b>column decoder</b> picks the column, and the <b>data buffers</b> pass the bits to the memory controller.',
+  'Банк содержит столько массивов памяти, какова ширина выхода микросхемы (x8 → 8 массивов, x4 → 4). Каждый массив — сетка строк и столбцов. <b>Дешифратор строк</b> выбирает строку, <b>усилители считывания</b> хранят всю строку, <b>дешифратор столбцов</b> выбирает столбец, а <b>буферы данных</b> передают биты контроллеру памяти.');
+L('o.info.cell', 'At every row/column intersection there is one cell: a transistor and a capacitor storing one bit. Model 2 shows how it is written, read and refreshed.',
+  'На каждом пересечении строки и столбца находится одна ячейка: транзистор и конденсатор, хранящие один бит. Модель 2 показывает, как она записывается, читается и регенерируется.');
+L('o.dimmHint', 'Click a chip to zoom in · the label explained:', 'Щёлкните по микросхеме, чтобы приблизить · расшифровка наклейки:');
+L('o.lbl.1GB', 'total capacity of the module: 1 gigabyte.', 'общая ёмкость модуля: 1 гигабайт.');
+L('o.lbl.2R', '2 ranks — two sets of chips, each set provides a full 64-bit word; only one rank is active at a time.', '2 ранга — два набора микросхем, каждый выдаёт полное 64-битное слово; одновременно активен только один ранг.');
+L('o.lbl.x8', 'each DRAM chip has 8 data pins → 8 chips per rank for a 64-bit bus. Each bank of an x8 chip has 8 arrays.', 'у каждой микросхемы DRAM 8 выводов данных → 8 микросхем на ранг для 64-битной шины. В каждом банке микросхемы x8 — 8 массивов.');
+L('o.lbl.PC2', 'PC2 = DDR2 memory module.', 'PC2 = модуль памяти DDR2.');
+L('o.lbl.5300', 'peak bandwidth ≈ 5300 MB/s = 667 MT/s × 8 bytes (DDR2-667).', 'пиковая пропускная способность ≈ 5300 МБ/с = 667 MT/s × 8 байт (DDR2-667).');
+L('o.lbl.S', 'SO-DIMM: small-outline module for laptops.', 'SO-DIMM: малогабаритный модуль для ноутбуков.');
+L('o.lbl.555', 'timings CL-tRCD-tRP = 5-5-5 clock cycles. These are exactly the delays used in the Bank access animation.', 'тайминги CL-tRCD-tRP = 5-5-5 тактов. Именно эти задержки используются в анимации доступа к банку.');
+L('o.readRank', 'Read a 64-bit word from rank {r}', 'Прочитать 64-битное слово из ранга {r}');
+L('o.rankIdle', 'Press a button to read one 64-bit word.', 'Нажмите кнопку, чтобы прочитать одно 64-битное слово.');
+L('o.bus64', '64-bit data bus', '64-битная шина данных');
+L('o.mc', 'Memory controller', 'Контроллер памяти');
+L('o.rankCs', 'Chip select CS{r} activates all 8 chips of rank {r} with the same address. The other rank stays silent.', 'Сигнал CS{r} активирует все 8 микросхем ранга {r} с одним и тем же адресом. Другой ранг молчит.');
+L('o.rankBytes', 'Every x8 chip delivers 8 bits at the same moment…', 'Каждая микросхема x8 одновременно выдаёт 8 бит…');
+L('o.rankDone', '…8 chips × 8 bits = one 64-bit word on the bus.', '…8 микросхем × 8 бит = одно 64-битное слово на шине.');
+L('o.parallel', 'Show bank parallelism', 'Показать параллельность банков');
+L('o.chipIdle', 'Eight independent banks. Press the button to see them working at the same time.', 'Восемь независимых банков. Нажмите кнопку, чтобы увидеть их одновременную работу.');
+L('o.chipPar', 'Different banks perform different operations at the same time: read, write, refresh, precharge.', 'Разные банки одновременно выполняют разные операции: чтение, запись, регенерацию, предзаряд.');
+L('o.chipParDone', 'Because banks are independent, the memory controller can overlap their work and hide much of the DRAM latency.', 'Поскольку банки независимы, контроллер памяти совмещает их работу и скрывает значительную часть задержки DRAM.');
+L('o.toBankTab', 'Animate row / column access', 'Анимировать доступ к строке / столбцу');
+L('o.toCell', 'Open the DRAM cell model', 'Открыть модель ячейки DRAM');
+L('o.chipw', 'Chip width:', 'Ширина микросхемы:');
+L('o.row', 'Row', 'Строка'); L('o.col', 'Column', 'Столбец');
+L('o.nextCol', 'Next column (same row)', 'Следующий столбец (та же строка)');
+L('o.wbits', 'Bits to write:', 'Биты для записи:');
+L('o.openRow', 'open row', 'открытая строка');
+L('o.lastLat', 'last access latency', 'задержка последнего обращения');
+L('o.timingNote', 'DDR2-667, CL-tRCD-tRP = 5-5-5, clock period 3 ns (from the module label). Row hit: CL. Closed bank: tRCD + CL. Row conflict: tRP + tRCD + CL.', 'DDR2-667, CL-tRCD-tRP = 5-5-5, период такта 3 нс (с наклейки модуля). Попадание в строку: CL. Закрытый банк: tRCD + CL. Конфликт строк: tRP + tRCD + CL.');
+L('o.logEmpty', 'command log is empty', 'журнал команд пуст');
+L('o.cyc', 'cycles', 'тактов');
+L('o.bankIdle', 'Choose a row and a column (or click a cell) and press <b>READ</b>. Then try <b>Next column</b> to see a row-buffer hit.', 'Выберите строку и столбец (или щёлкните по ячейке) и нажмите <b>READ</b>. Затем попробуйте <b>Следующий столбец</b>, чтобы увидеть попадание в буфер строки.');
+L('o.stepPre', 'PRECHARGE', 'PRECHARGE'); L('o.stepAct', 'ACTIVATE', 'ACTIVATE'); L('o.stepRd', 'READ', 'READ'); L('o.stepWr', 'WRITE', 'WRITE');
+L('o.stepMiss', 'Row conflict', 'Конфликт строк'); L('o.stepHit', 'Row-buffer hit', 'Попадание в буфер строки');
+L('o.preNone', 'No row is open — nothing to precharge.', 'Открытой строки нет — предзаряжать нечего.');
+L('o.pre1', 'PRECHARGE: the sense amplifiers write row {r} back into the array and the bitlines are precharged. The bank is closed.', 'PRECHARGE: усилители считывания записывают строку {r} обратно в массив, bitline предзаряжаются. Банк закрыт.');
+L('o.preDone', 'The bank is closed (precharged).', 'Банк закрыт (предзаряжен).');
+L('o.conflict', 'Row {o} is open, but row {r} is needed → the open row must be closed first.', 'Открыта строка {o}, а нужна строка {r} → сначала нужно закрыть открытую строку.');
+L('o.logConflict', '-- row conflict → need row {r}', '-- конфликт строк → нужна строка {r}');
+L('o.act1', 'ACTIVATE: the row address <b>{r}</b> goes to the row decoder, which raises wordline {r} across all arrays.', 'ACTIVATE: адрес строки <b>{r}</b> поступает на дешифратор строк, который поднимает wordline {r} во всех массивах.');
+L('o.act2', 'The whole row ({n} cells in all arrays) is sensed and latched in the sense amplifiers — the <b>row buffer</b>. The cells were discharged by the read; the sense amplifiers keep and later restore them.', 'Вся строка ({n} ячеек во всех массивах) считывается и фиксируется в усилителях считывания — <b>буфере строки</b>. Ячейки разрядились при чтении; усилители хранят значения и позже восстановят их.');
+L('o.hit', 'Row {r} is already open in the sense amplifiers → <b>row-buffer hit</b>, no ACTIVATE needed.', 'Строка {r} уже открыта в усилителях считывания → <b>попадание в буфер строки</b>, ACTIVATE не нужен.');
+L('o.logHit', '-- row {r} already open (hit)', '-- строка {r} уже открыта (попадание)');
+L('o.rd1', 'READ: the column address <b>{c}</b> goes to the column decoder, which selects column {c} in each of the {w} arrays.', 'READ: адрес столбца <b>{c}</b> поступает на дешифратор столбцов, который выбирает столбец {c} в каждом из {w} массивов.');
+L('o.wr1', 'WRITE: the column decoder selects column <b>{c}</b> in each of the {w} arrays.', 'WRITE: дешифратор столбцов выбирает столбец <b>{c}</b> в каждом из {w} массивов.');
+L('o.wr2', 'The data buffers drive <b>{bits}</b> into the sense amplifiers; the open row writes them into the cells.', 'Буферы данных передают <b>{bits}</b> в усилители считывания; открытая строка записывает их в ячейки.');
+L('o.wrDone', 'Write complete at row {r}, column {c}.', 'Запись в строку {r}, столбец {c} завершена.');
+L('o.rdDone', '{w} bits (one per array) → data buffers: <b>{bits}</b>. Latency {cyc} cycles ≈ {ns} ns.', '{w} бит (по одному из каждого массива) → буферы данных: <b>{bits}</b>. Задержка {cyc} тактов ≈ {ns} нс.');
+
+/* ---- model 4: DDR ---- */
+L('d.tag', 'Model 4', 'Модель 4');
+L('d.tab.edges', 'SDR vs DDR', 'SDR и DDR');
+L('d.tab.pref', 'Prefetch', 'Предвыборка');
+L('d.tab.gens', 'Generations DDR1–DDR5', 'Поколения DDR1–DDR5');
+L('d.clock', 'Bus clock:', 'Частота шины:');
+L('d.bwNote', 'Same clock frequency — DDR moves twice as many transfers per second. Bandwidth of a 64-bit module = MT/s × 8 bytes.', 'Та же тактовая частота — DDR выполняет вдвое больше передач в секунду. Пропускная способность 64-битного модуля = MT/s × 8 байт.');
+L('d.edgesText', '<div class="step">Double Data Rate</div>Every clock cycle has a <b style="color:var(--red)">rising edge ↑</b> and a <b style="color:var(--blue)">falling edge ↓</b>. SDR SDRAM transfers data only on the rising edge. DDR transfers on <b>both</b> edges, so at the same clock it moves twice as much data.',
+  '<div class="step">Double Data Rate</div>У каждого такта есть <b style="color:var(--red)">фронт ↑</b> и <b style="color:var(--blue)">спад ↓</b>. SDR SDRAM передаёт данные только по фронту. DDR передаёт по <b>обоим</b> перепадам, поэтому при той же частоте передаёт вдвое больше данных.');
+L('d.edgesHint', 'The orange cursor is "now": watch which edges carry data.', 'Оранжевый курсор — «сейчас»: следите, какие перепады несут данные.');
+L('d.counter', 'transfers: SDR {s} · DDR {d}', 'передач: SDR {s} · DDR {d}');
+L('d.core', 'Core (array) clock:', 'Частота ядра (массива):');
+L('d.formula', 'Data rate (MT/s) = core clock × prefetch n. I/O bus clock = data rate / 2 (two transfers per clock). Bandwidth = data rate × 8 bytes.', 'Скорость (MT/s) = частота ядра × предвыборка n. Частота шины ввода-вывода = скорость / 2 (две передачи за такт). Пропускная способность = скорость × 8 байт.');
+L('d.array', 'Memory array (slow core)', 'Массив памяти (медленное ядро)');
+L('d.buffer', 'Prefetch buffer: {n} bits per pin per core clock', 'Буфер предвыборки: {n} бит на вывод за такт ядра');
+L('d.bus', 'I/O bus (one DQ pin)', 'Шина ввода-вывода (один вывод DQ)');
+L('d.ioclk', 'I/O clock: 2 bits per cycle', 'Такт шины: 2 бита за период');
+L('d.coreClk', 'core clock {f} MHz', 'частота ядра {f} МГц');
+L('d.s.core', 'core clock', 'частота ядра'); L('d.s.pref', 'prefetch', 'предвыборка'); L('d.s.io', 'I/O bus clock', 'частота шины');
+L('d.s.rate', 'data rate', 'скорость передачи'); L('d.s.bw', 'per 64-bit module', 'на 64-битный модуль'); L('d.s.v', 'supply voltage', 'напряжение питания');
+L('d.note.DDR1', 'First generation (DDR SDRAM): <b>2n prefetch</b> — twice that of SDR SDRAM. Core 100–200 MHz → 200–400 MT/s. 2.5 V.', 'Первое поколение (DDR SDRAM): <b>предвыборка 2n</b> — вдвое больше, чем у SDR SDRAM. Ядро 100–200 МГц → 200–400 MT/s. 2,5 В.');
+L('d.note.DDR2', 'DDR2: <b>4n prefetch</b>. The core runs at the same speed as in DDR1, but the I/O bus is twice as fast → 400–1066 MT/s. 1.8 V.', 'DDR2: <b>предвыборка 4n</b>. Ядро работает так же, как в DDR1, но шина ввода-вывода вдвое быстрее → 400–1066 MT/s. 1,8 В.');
+L('d.note.DDR3', 'DDR3: <b>8n prefetch</b> → 800–2133 MT/s. 1.5 V (≈40% less power than DDR2). New: ASR (Automatic Self-Refresh) and SRT (Self-Refresh Temperature).', 'DDR3: <b>предвыборка 8n</b> → 800–2133 MT/s. 1,5 В (≈ на 40% меньше потребление, чем у DDR2). Новое: ASR (автоматическая саморегенерация) и SRT (температурный режим саморегенерации).');
+L('d.note.DDR4', 'DDR4: still <b>8n prefetch</b>, but the core is faster and <b>bank groups</b> (4 groups) let accesses to different groups interleave → 1600–3200 MT/s. 1.2 V. New: DBI, CRC on the data bus, command/address parity.', 'DDR4: по-прежнему <b>предвыборка 8n</b>, но ядро быстрее, а <b>группы банков</b> (4 группы) позволяют чередовать обращения к разным группам → 1600–3200 MT/s. 1,2 В. Новое: DBI, CRC на шине данных, контроль чётности команд/адресов.');
+L('d.note.DDR5', 'DDR5: <b>16n prefetch</b>, 8 bank groups (32 banks), two independent 32-bit sub-channels per module → 3200–6400 MT/s and more. 1.1 V. Power management (PMIC) moves onto the module; DFE improves signal integrity.', 'DDR5: <b>предвыборка 16n</b>, 8 групп банков (32 банка), два независимых 32-битных подканала на модуль → 3200–6400 MT/s и выше. 1,1 В. Управление питанием (PMIC) переехало на модуль; DFE улучшает целостность сигнала.');
+L('d.chartTitle', 'Data rate by generation (MT/s)', 'Скорость передачи по поколениям (MT/s)');
+L('d.chartNote', 'dark part = slowest speed grade, full bar = fastest', 'тёмная часть — младшая скорость, весь столбец — старшая');
+L('d.tableTitle', 'Comparison of generations (corrected table, slide 29)', 'Сравнение поколений (исправленная таблица, слайд 29)');
+L('d.fixNote', '<span class="fix">fix</span> = corrected compared with the slide (hover for details). Click a column header to select a generation.', '<span class="fix">fix</span> = исправлено по сравнению со слайдом (наведите курсор). Щёлкните по заголовку столбца, чтобы выбрать поколение.');
+L('d.fix.name', 'Slide header says "DD2…DD5"', 'В заголовке слайда «DD2…DD5»');
+L('d.fix.core', 'Slide: 133–200 MHz for all. DDR2 cores run 100–266 MHz; DDR4/DDR5 need up to 400 MHz to reach 3200/6400 MT/s', 'На слайде везде 133–200 МГц. Ядро DDR2 — 100–266 МГц; DDR4/DDR5 нужно до 400 МГц, чтобы получить 3200/6400 MT/s');
+L('d.fix.553', 'Slide lists "553" — should be 533', 'На слайде «553» — должно быть 533');
+L('d.fix.banks', 'Slide says 0 internal banks; DDR5 has 32 banks in 8 bank groups', 'На слайде 0 банков; у DDR5 32 банка в 8 группах');
+L('d.fix.year', 'Slide: spec released Nov 2018. The JEDEC DDR5 standard was published in July 2020; modules on sale since late 2021', 'На слайде: спецификация — ноябрь 2018. Стандарт JEDEC DDR5 опубликован в июле 2020; модули в продаже с конца 2021');
+L('d.r.v', 'Voltage', 'Напряжение'); L('d.r.pref', 'Prefetch', 'Предвыборка'); L('d.r.core', 'Core (internal) clock', 'Частота ядра'); L('d.r.rate', 'Data rate, MT/s', 'Скорость, MT/s');
+L('d.r.bw', 'Peak per 64-bit module', 'Пик на 64-битный модуль'); L('d.r.banks', 'Internal banks', 'Внутренние банки'); L('d.r.dens', 'Chip density', 'Ёмкость микросхемы');
+L('d.r.year', 'Year', 'Год'); L('d.r.feat', 'New features', 'Новые возможности');
+L('d.feat.DDR1', '2-bit prefetch; data on both edges', 'Предвыборка 2 бита; данные по обоим фронтам');
+L('d.feat.DDR2', 'Faster I/O bus, on-die termination', 'Более быстрая шина, терминация на кристалле');
+L('d.feat.DDR3', 'ASR, SRT; 1.5 V', 'ASR, SRT; 1,5 В');
+L('d.feat.DDR4', 'Bank groups, DBI, CRC, C/A parity', 'Группы банков, DBI, CRC, чётность C/A');
+L('d.feat.DDR5', 'PMIC on DIMM, DFE, 2 sub-channels, on-die ECC', 'PMIC на модуле, DFE, 2 подканала, ECC на кристалле');
